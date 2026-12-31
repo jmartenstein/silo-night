@@ -18,6 +18,7 @@ require 'services/user_config'
 require 'services/user_show'
 require 'presenters/show'
 require 'presenters/user'
+require 'presenters/user_all'
 require 'presenters/schedule'
 require 'presenters/tonight'
 require 'presenters/error'
@@ -132,6 +133,13 @@ namespace '/api/v1' do
       return [204, ""]
     end
     [404, Presenters::Error.new("User not found", 404).to_h.to_json]
+  end
+
+  get '/user/:name/all' do
+    content_type :json
+    data = Services::User.all_data(params[:name])
+    return [404, Presenters::Error.new("User not found", 404).to_h.to_json] unless data
+    Presenters::UserAll.new(**data).to_h.to_json
   end
 
   # Show Management
