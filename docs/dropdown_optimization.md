@@ -1,61 +1,67 @@
 # Drop-down Optimization: Performance & Relevance
 
-The "Show Add" drop-down currently suffers from high latency (due to synchronous external API calls) and low relevance (due to unfiltered search results). This document outlines three features to resolve these issues.
+This document tracks the performance and relevance bottlenecks in the "Show Add" search drop-down (`GET /api/v1/search` and `public/javascript/default.js`), the status of original proposals, newly identified latency bottlenecks, and the recommended implementation roadmap.
 
 ---
 
-## 1. Persistent Search Cache
-**Objective:** Reduce latency by caching external API responses for common search queries.
+## Original Proposals — Current Status
 
-### Developer Tasks:
-1. **Database Migration:** Create a new table `search_caches` with the following columns:
-    - `query` (String, indexed): The search term normalized to lowercase.
-    - `results_json` (Text): The stringified JSON array of unified results.
-    - `created_at` (DateTime): To track cache age.
-2. **MetadataService Integration:**
-    - Modify `MetadataService#search_shows(query)` to first check `DB[:search_caches].where(query: query.downcase)`.
-    - If a valid entry exists (e.g., less than 24 hours old), return the parsed `results_json`.
-3. **Cache Population:**
-    - If no cache exists or it's expired, perform the external API calls as usual.
-    - Before returning the results, save/update the `search_caches` table with the new data.
-4. **Cleanup Strategy:** 
-    - Add a simple method to `MetadataService` or a Rake task to delete rows where `created_at < (Now - 24 hours)`.
+### 1. "Local First" Search Strategy — ⚠️ Partially Resolved (issue #69)
+
+**Implemented:** `MetadataService#search_shows` queries local shows via `Show.where(Sequel.ilike(:name, "%#{title}%")).limit(5)`, maps them to the unified suggestion format, and deduplicates incoming TMDB/TVMaze results against them.
+
+**Remaining Gaps:**
+- **Zero latency benefit today:** Local SQLite queries (~1–2 ms) still block inside the same HTTP request while `MetadataService#search_shows` waits for both TMDB and TVMaze to finish. Users see a blank drop-down until external APIs respond.
+- **Lazy metadata lookups:** Each local `Show` reads `year`, `genres`, `poster_path`, and `runtime` without eager-loading `:metadata`.
+- **Unpopulated `external_ids`:** Local matches currently return `{ tmdb_id: nil, tvmaze_id: nil }` instead of reading IDs from `show.metadata`.
+
+**Follow-up:** Tracked in **#103** (progressive local-first split).
 
 ---
 
-## 2. Popularity-based Relevance Filtering
-**Objective:** Remove obscure, low-interest shows from the search suggestions.
+### 2. Popularity-based Relevance Filtering — ⚠️ Mostly Resolved (issue #70)
 
-### Developer Tasks:
-1. **Adapter Updates:**
-    - Verify `TmdbAdapter` and `TvmazeAdapter` are returning the `popularity` (TMDB) and `weight` (TVMaze) fields.
-2. **Filtering Logic:**
-    - In `MetadataService#search_shows`, add a filtering step for each API's results:
-        - **TMDB:** Keep only if `popularity > 5.0` (adjust based on testing).
-        - **TVMaze:** Keep only if `weight > 30` (adjust based on testing).
-3. **Result Sorting:**
-    - After merging results, sort the final `suggestions` array by a combined popularity score or simply ensure the highest-popularity matches are at the top of the list.
-4. **Validation:**
-    - Search for a common name (e.g., "The Bear") and verify that major network shows appear before obscure international titles with the same name.
+**Implemented:** `MetadataService#search_shows` filters TMDB results to `popularity > 5.0` and TVMaze results to `weight > 30`, removing low-interest/obscure titles.
+
+**Remaining Gap:**
+- **No merged popularity sorting:** Results are currently appended in fixed order (`local → TVMaze → TMDB`) rather than sorted by popularity/relevance across providers.
+
+**Follow-up:** Sorting remote results by relevance/popularity is folded into **#103**.
 
 ---
 
-## 3. "Local First" Search Strategy
-**Objective:** Provide instant results for shows already known to the system.
+### 3. Persistent Search Cache — 🔲 Open (issue #71)
 
-### Developer Tasks:
-1. **Local Query Implementation:**
-    - In `MetadataService#search_shows`, perform a local database lookup: `Show.where(Sequel.ilike(:name, "%#{title}%")).limit(5)`.
-2. **Data Normalization:**
-    - Map the `Show` model objects to the unified search result format (matching the keys: `name`, `year`, `genres`, `poster_path`).
-3. **Deduplication:**
-    - Ensure that if a show is found locally, it is not duplicated by the subsequent API search. Use the show name or a normalized URI as the unique key.
-4. **UI Refinement (Optional):**
-    - Update `default.js` to render local results immediately if the API returns them in a separate "local" block, or simply ensure they are at the top of the combined list for maximum speed.
+**Status:** Not yet implemented (no `search_caches` migration in `db/migrations/` and no caching layer in `MetadataService#search_shows`).
+
+**Architectural Note:** A database cache eliminates external calls for repeated *exact* queries across sessions and protects API rate limits, **but it does not solve cold typing latency** because intermediate prefixes (`"the b"` → `"the be"` → `"the bear"`) are cache misses. When implemented (after #103), it should cache **remote** results only so newly added local shows are never hidden by stale cache rows.
 
 ---
 
-## Implementation Priority
-1. **Local First Strategy:** Easiest to implement and provides immediate wins for common shows.
-2. **Popularity Filtering:** Essential for cleaning up the user experience.
-3. **Persistent Cache:** Best for overall system performance and reducing API usage costs/limits.
+## Newly Identified Latency Bottlenecks
+
+Code review of `lib/metadata_service.rb`, `lib/services/search.rb`, `lib/api_client.rb`, and `public/javascript/default.js` identified three additional high-impact bottlenecks not covered in the original proposals:
+
+1. **Sequential external search calls + no HTTP reuse or timeouts (#102):**
+   - While issue #83 parallelized `MetadataService#get_show_metadata`, `MetadataService#search_shows` still executes TMDB and TVMaze searches **sequentially** (`T(TMDB) + T(TVMaze)` instead of `max(...)`).
+   - `Services::Search.search` creates a fresh `MetadataService` and fresh `Faraday` connections on every request, paying TCP + TLS handshake overhead twice per keystroke.
+   - `ApiClient` sets no HTTP `timeout`/`open_timeout` and synchronously sleeps `1s + 2s + 4s` (`MAX_RETRIES = 3`) on 429/5xx/connection errors—allowing a single slow or rate-limited provider to stall a live typeahead request for 7–60+ seconds.
+
+2. **Blocking local vs. remote delivery (#103):**
+   - Combining local SQLite lookups and external API fetches into a single response holds instant local results hostage behind remote network latency.
+
+3. **Frontend fetch hygiene and lack of client-side caching (#101):**
+   - `public/javascript/default.js` does not cancel in-flight fetches (`AbortController`), allowing slower earlier responses to overwrite newer keystrokes.
+   - There is no in-memory query cache, so backspacing or re-typing re-triggers the full server search waterfall.
+   - Remote searches fire on 2-character queries (`query.length >= 2`), and the UI displays no loading indicator while waiting on the network.
+
+---
+
+## Recommended Implementation Order
+
+| Priority | Issue | Layer | Why This Order |
+| :--- | :--- | :--- | :--- |
+| **1** | **#102** — Parallelize `MetadataService#search_shows`, reuse HTTP connections, add fast search timeouts | Backend | Lowest risk (no API contract or UI changes) and immediate ~40–50% drop in cold-search latency plus protection against multi-second upstream hangs. Every subsequent improvement benefits from a fast remote path. |
+| **2** | **#101** — Add `AbortController`, client-side query cache, prefix filtering, and loading states in `default.js` | Frontend | Pure frontend win (can be worked in parallel with #102). Fixes out-of-order race conditions, cuts redundant typing/backspace traffic by ~50–70%, and lays clean cancellation/caching groundwork before introducing two-phase fetches. |
+| **3** | **#103** — Split local (`scope=local`) and remote (`scope=remote`) search phases + popularity sorting | Backend + Frontend | Builds cleanly on #102 and #101. Unlocks <20 ms time-to-first-result for known shows, fixes the local `:metadata` N+1, and completes relevance sorting on remote results. |
+| **4** | **#71** — Implement Persistent Search Cache (`search_caches`) | Backend + DB | Best tackled once #103 splits local and remote search so the table caches remote results cleanly (without hiding newly added local shows or requiring cache-schema rework). Provides cross-session speedups and rate-limit resilience. |
