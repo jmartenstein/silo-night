@@ -1,0 +1,102 @@
+{
+  "type": "object",
+  "required": ["user", "config", "today", "tonight", "shows", "schedule"],
+  "properties": {
+    "user": {
+      "$ref": "#/definitions/user"
+    },
+    "config": {
+      "type": "object"
+    },
+    "today": {
+      "type": "string",
+      "enum": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday"
+      ]
+    },
+    "tonight": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/show"
+      }
+    },
+    "shows": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/show"
+      }
+    },
+    "schedule": {
+      "type": "object",
+      "required": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday"
+      ],
+      "properties": {
+        "Monday": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/show" }
+        },
+        "Tuesday": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/show" }
+        },
+        "Wednesday": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/show" }
+        },
+        "Thursday": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/show" }
+        },
+        "Friday": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/show" }
+        },
+        "Saturday": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/show" }
+        },
+        "Sunday": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/show" }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false,
+  "definitions": {
+    "user": {
+      "type": "object",
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "show": {
+      "type": "object",
+      "required": ["id", "name", "runtime", "uri_safe_name", "poster_url"],
+      "properties": {
+        "id": { "type": "integer" },
+        "name": { "type": "string" },
+        "runtime": { "type": "integer" },
+        "uri_safe_name": { "type": "string" },
+        "poster_url": { "type": ["string", "null"] }
+      },
+      "additionalProperties": false
+    }
+  }
+}
