@@ -8,16 +8,18 @@ The test environment is a more stable environment used for running the test suit
 
 ## Environment Configuration
 
-The project uses `.env` files for environment-specific configuration.
+The project uses `.env` files for environment-specific configuration (`lib/database.rb` automatically loads `.env.<RACK_ENV>` followed by `.env`).
 
 - `.env.development`: Default environment variables for local work
 - `.env.test`: Environment variables for tests.
 - `.env.example`: A template for creating your own `.env` files.
 
+*Note: Files with other names (such as `.env.local`) are not auto-loaded by `dotenv` and must be sourced manually in your shell.*
+
 Variables:
 - `DATABASE_URL`: The SQLite connection URL (e.g., `sqlite://data/silo_night.db`).
 - `RACK_ENV`:     Environment variable for Rack to load (`development`, `test`, etc.).
-- `TMDB_API_KEY`: API key for TMDB.
+- `TMDB_API_KEY`: API key for TMDB (must be non-empty even when replaying VCR cassettes for tests or `smoke` seeding; see [Testing Guide](./testing.md#vcr-cassettes--api-keys)).
 
 ## Database Management
 

@@ -1,13 +1,10 @@
 require_relative 'api_client'
-require 'dotenv/load'
 
 class TvmazeAdapter
   BASE_URL = 'https://api.tvmaze.com'
 
-  def initialize(api_key = ENV['TVMAZE_API_KEY'])
-    @api_key = api_key
-    headers = @api_key ? { 'X-TVMaze-Key' => @api_key } : {}
-    @client = ApiClient.new(BASE_URL, headers)
+  def initialize
+    @client = ApiClient.new(BASE_URL)
   end
 
   def fetch_show_by_id(tvmaze_id)
