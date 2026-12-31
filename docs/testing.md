@@ -67,8 +67,24 @@ Tests (RSpec and Cucumber) are configured to use `DatabaseCleaner` with a `trans
 
 For details on managing database state, including migrations, seeding, and snapshots, please see the [Environment Management](./environment_management.md) documentation.
 
+## VCR Cassettes & API Keys
+
+RSpec, Cucumber, and the `smoke` seed scenario (`data/scenarios/smoke.rb`) use [VCR](https://github.com/vcr/vcr) to replay recorded HTTP responses from `spec/fixtures/vcr_cassettes/` instead of calling live external APIs.
+
+- **Single shared configuration:** All VCR callers require `config/vcr.rb`, which sets the cassette directory, WebMock hook, and `filter_sensitive_data('<TMDB_API_KEY>') { ENV['TMDB_API_KEY'] }`. Keep any new VCR callers pointed at `config/vcr.rb` so cassette filtering never drifts between test runners and seed scripts.
+- **`TMDB_API_KEY` is required even for playback:** Recorded TMDB interactions store `<TMDB_API_KEY>` in place of the real key. During playback, VCR substitutes `ENV['TMDB_API_KEY']` back into the cassette URI to match outgoing requests. If `TMDB_API_KEY` is unset or empty, VCR skips filtering and raises `VCR::Errors::UnhandledHTTPRequestError`. Ensure `TMDB_API_KEY` is set in `.env.<RACK_ENV>`, `.env`, or your shell environment (any non-empty value works for playback; a real key is only needed when recording new cassettes).
+- **No TVMaze API key:** TVMaze's public endpoints do not require an API key, so no TVMaze key or VCR filter is configured.
+
+### Troubleshooting `VCR::Errors::UnhandledHTTPRequestError`
+
+If you see an unhandled request error on `api.themoviedb.org` when running tests or `bundle exec rake db:seed:scenario\[smoke\]`:
+
+1. Verify `TMDB_API_KEY` is set for the active `RACK_ENV` (`lib/database.rb` loads `.env.<RACK_ENV>` then `.env`, so a file named `.env.local` is not auto-loaded unless sourced in your shell).
+2. Confirm the cassette URI uses `api_key=<TMDB_API_KEY>` and the entry point requires `config/vcr.rb`.
+
 ## Test Structure
 
+- `config/vcr.rb`: Shared VCR configuration used by RSpec, Cucumber, and seed scenarios.
 - `spec/`: Contains RSpec tests and FactoryBot definitions.
 - `features/`: Contains Cucumber `.feature` files and step definitions.
 - `features/support/env.rb`: Configuration for the Cucumber test environment.
