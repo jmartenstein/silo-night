@@ -356,7 +356,7 @@ test('serves repeat and backspaced queries immediately from normalized in-memory
   assert.match(suggestionsDiv.innerHTML, /The Bear/);
   assert.doesNotMatch(suggestionsDiv.innerHTML, /The Wire/);
 
-  // Cached empty result also renders immediately without hitting network
+  // Empty results are not cached so transient upstream timeouts do not poison retries
   controller.handleInput('zzz');
   timers.flushAll();
   await flushMicrotasks();
@@ -365,8 +365,10 @@ test('serves repeat and backspaced queries immediately from normalized in-memory
 
   controller.handleInput('the');
   controller.handleInput('ZZZ');
-  assert.equal(timers.pendingCount(), 0);
-  assert.equal(fetchCalls.length, 3);
+  assert.equal(timers.pendingCount(), 1);
+  timers.flushAll();
+  await flushMicrotasks();
+  assert.equal(fetchCalls.length, 4);
   assert.match(suggestionsDiv.innerHTML, /No shows found/);
 });
 

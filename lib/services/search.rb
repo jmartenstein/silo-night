@@ -2,8 +2,8 @@ require 'metadata_service'
 
 module Services
   class Search
-    SEARCH_TIMEOUT = 2
-    SEARCH_OPEN_TIMEOUT = 1
+    SEARCH_TIMEOUT = 4
+    SEARCH_OPEN_TIMEOUT = 3
     SEARCH_MAX_RETRIES = 0
     MUTEX = Mutex.new
 
