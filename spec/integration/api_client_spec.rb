@@ -64,5 +64,78 @@ RSpec.describe ApiClient, :integration do
       expect(response).to be_nil
       expect(client).to have_received(:sleep).exactly(3).times
     end
+
+    it 'configures explicit timeout and open_timeout on the Faraday connection' do
+      fast_client = ApiClient.new(base_url, {}, {}, timeout: 2, open_timeout: 1, max_retries: 0)
+
+      expect(fast_client.connection.options.timeout).to eq(2)
+      expect(fast_client.connection.options.open_timeout).to eq(1)
+      expect(fast_client.max_retries).to eq(0)
+    end
+
+    it 'does not retry or sleep on 500 when max_retries is 0' do
+      fast_client = ApiClient.new(base_url, {}, {}, timeout: 2, open_timeout: 1, max_retries: 0)
+      allow(fast_client).to receive(:sleep)
+
+      stub_request(:get, "#{base_url}/fast-500").to_return(status: 500)
+
+      response = fast_client.get('fast-500')
+      expect(response.status).to eq(500)
+      expect(fast_client).not_to have_received(:sleep)
+    end
+
+    it 'does not retry or sleep on 429 when max_retries is 0' do
+      fast_client = ApiClient.new(base_url, {}, {}, timeout: 2, open_timeout: 1, max_retries: 0)
+      allow(fast_client).to receive(:sleep)
+
+      stub_request(:get, "#{base_url}/fast-429")
+        .to_return(status: 429, headers: { 'Retry-After' => '5' })
+
+      response = fast_client.get('fast-429')
+      expect(response.status).to eq(429)
+      expect(fast_client).not_to have_received(:sleep)
+    end
+
+    it 'returns nil immediately on timeout without sleeping when max_retries is 0' do
+      fast_client = ApiClient.new(base_url, {}, {}, timeout: 2, open_timeout: 1, max_retries: 0)
+      allow(fast_client).to receive(:sleep)
+
+      stub_request(:get, "#{base_url}/slow").to_timeout
+
+      response = fast_client.get('slow')
+      expect(response).to be_nil
+      expect(fast_client).not_to have_received(:sleep)
+    end
+
+    it 'reuses a persistent Net::HTTP connection across consecutive requests' do
+      stub_request(:get, "#{base_url}/first").to_return(status: 200, body: 'one')
+      stub_request(:get, "#{base_url}/second").to_return(status: 200, body: 'two')
+
+      seen_http_ids = []
+      allow_any_instance_of(Net::HTTP).to receive(:request).and_wrap_original do |method, *args, &block|
+        seen_http_ids << method.receiver.object_id
+        method.call(*args, &block)
+      end
+
+      first = client.get('first')
+      second = client.get('second')
+
+      expect(first.body).to eq('one')
+      expect(second.body).to eq('two')
+      expect(seen_http_ids.size).to eq(2)
+      expect(seen_http_ids.uniq.size).to eq(1)
+    end
+
+    it 'safely serves concurrent requests from its persistent connection pool' do
+      stub_request(:get, "#{base_url}/concurrent").to_return(status: 200, body: 'ok')
+
+      threads = 6.times.map do
+        Thread.new { client.get('concurrent') }
+      end
+
+      responses = threads.map(&:value)
+      expect(responses.map(&:status)).to all(eq(200))
+      expect(responses.map(&:body)).to all(eq('ok'))
+    end
   end
 end

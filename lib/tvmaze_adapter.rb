@@ -3,8 +3,10 @@ require_relative 'api_client'
 class TvmazeAdapter
   BASE_URL = 'https://api.tvmaze.com'
 
-  def initialize
-    @client = ApiClient.new(BASE_URL)
+  attr_reader :client
+
+  def initialize(client: nil, **client_options)
+    @client = client || ApiClient.new(BASE_URL, {}, {}, **client_options)
   end
 
   def fetch_show_by_id(tvmaze_id)
@@ -19,6 +21,6 @@ class TvmazeAdapter
     return [] unless response&.success?
 
     # TVMaze search results wrap each show in a 'show' object
-    JSON.parse(response.body).map { |res| res['show'] }
+    JSON.parse(response.body).map { |res| res['show'] }.compact
   end
 end
