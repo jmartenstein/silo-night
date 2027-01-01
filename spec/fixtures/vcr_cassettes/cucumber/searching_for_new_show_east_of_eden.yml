@@ -1,0 +1,131 @@
+---
+http_interactions:
+- request:
+    method: get
+    uri: https://api.themoviedb.org/3/search/tv?api_key=<TMDB_API_KEY>&query=East%20of%20Eden
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      User-Agent:
+      - Faraday v2.7.12
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Content-Type:
+      - application/json;charset=utf-8
+      Transfer-Encoding:
+      - chunked
+      Connection:
+      - keep-alive
+      Date:
+      - Fri, 01 Jan 2027 00:55:30 GMT
+      Etag:
+      - W/"c886d07f3a742bad570d0390f620f0026c8ee80dfdb9287740fa63401f65a64c"
+      Cache-Control:
+      - public, max-age=25668
+      Server:
+      - openresty
+      X-Gateway-Cache-Status:
+      - HIT
+      X-Cache:
+      - Hit from cloudfront
+      Via:
+      - 1.1 ed5ba246b51eb150051f8ae94c8c45a6.cloudfront.net (CloudFront)
+      X-Amz-Cf-Pop:
+      - SEA900-P5
+      Alt-Svc:
+      - h3=":443"; ma=86400
+      X-Amz-Cf-Id:
+      - jamHX_981-Ftx9dhMu1RpXYKiocpBClIzaWGZbwv56hhqlq2yOK6wA==
+      Age:
+      - '530'
+      Vary:
+      - Origin
+    body:
+      encoding: ASCII-8BIT
+      string: !binary |-
+        eyJwYWdlIjoxLCJyZXN1bHRzIjpbeyJhZHVsdCI6ZmFsc2UsImJhY2tkcm9wX3BhdGgiOiIva3NaRldPUlZvbVJnMWVyZVhNMkZzUUh4RlE4LmpwZyIsImdlbnJlX2lkcyI6WzE4XSwiaWQiOjI1ODE2NSwib3JpZ2luX2NvdW50cnkiOlsiVVMiXSwib3JpZ2luYWxfbGFuZ3VhZ2UiOiJlbiIsIm9yaWdpbmFsX25hbWUiOiJFYXN0IG9mIEVkZW4iLCJvdmVydmlldyI6IkluIHRoZSBlYXJseSAxOTAwcywgYSBmaWVyY2VseSBpbmRlcGVuZGVudCB3b21hbiBkcml2ZXMgYSByaWZ0IGJldHdlZW4gdHdvIGJyb3RoZXJzLCBpZ25pdGluZyBhIHNhZ2EgdGhhdCB1bmZvbGRzIGFjcm9zcyB0d28gZ2VuZXJhdGlvbnMuIiwicG9wdWxhcml0eSI6MjAuMzMyLCJwb3N0ZXJfcGF0aCI6Ii9heGRVb3I2Z0xNVHJyQjFVRjRRZnkwVFRTeVguanBnIiwiZmlyc3RfYWlyX2RhdGUiOiIyMDI2LTEwLTAxIiwic29mdGNvcmUiOmZhbHNlLCJuYW1lIjoiRWFzdCBvZiBFZGVuIiwidm90ZV9hdmVyYWdlIjo3LjczOCwidm90ZV9jb3VudCI6MjA2fSx7ImFkdWx0IjpmYWxzZSwiYmFja2Ryb3BfcGF0aCI6Ii81eU94UnVQbGpGT004cFBLN01vcHBadE5tRUouanBnIiwiZ2VucmVfaWRzIjpbMTYsMTgsOTY0OCwzNSwxMDc1OV0sImlkIjoyMTc1MCwib3JpZ2luX2NvdW50cnkiOlsiSlAiXSwib3JpZ2luYWxfbGFuZ3VhZ2UiOiJqYSIsIm9yaWdpbmFsX25hbWUiOiLmnbHjga7jgqjjg4fjg7MiLCJvdmVydmlldyI6IldoZW4gU2FraSBNb3JpbWkgZ2V0cyBpbnRvIHRyb3VibGUgd2l0aCB0aGUgcG9saWNlIHdoaWxlIGluIFdhc2hpbmd0b24gRC5DLiwgc2hlIGlzIGhlbHBlZCBieSBhIEphcGFuZXNlIG1hbiB3aG8gY2FsbHMgaGltc2VsZiwgQWtpcmEgVGFraXphd2EuIEFraXJhIGhhcyBvbmx5IHR3byB0aGluZ3MsIGEgZ3VuIGFuZCBhIGNlbGwgcGhvbmUgbG9hZGVkIHdpdGggOC4yIGJpbGxpb24geWVuIGluIGRpZ2l0YWwgbW9uZXkuIiwicG9wdWxhcml0eSI6OC4yMTAxLCJwb3N0ZXJfcGF0aCI6Ii96N2ZXckJ6Q3dkNURSUHZOaDF0cjd5YVFRUDguanBnIiwiZmlyc3RfYWlyX2RhdGUiOiIyMDA5LTA0LTA5Iiwic29mdGNvcmUiOmZhbHNlLCJuYW1lIjoiRWRlbiBvZiB0aGUgRWFzdCIsInZvdGVfYXZlcmFnZSI6Ny4wLCJ2b3RlX2NvdW50IjoxMzB9LHsiYWR1bHQiOmZhbHNlLCJiYWNrZHJvcF9wYXRoIjoiL3NCeHpEdTF2TWdhcVhGZnBsTlp0cmo2TExrYy5qcGciLCJnZW5yZV9pZHMiOlsxMDc1OSwxOF0sImlkIjoyMDk2MCwib3JpZ2luX2NvdW50cnkiOlsiS1IiXSwib3JpZ2luYWxfbGFuZ3VhZ2UiOiJrbyIsIm9yaWdpbmFsX25hbWUiOiLsl5DrjbTsnZgg64+Z7Kq9Iiwib3ZlcnZpZXciOiJUaGUgZmF0ZSBvZiB0d28gYnJvdGhlcnMgZGl2ZXJnZSBhZnRlciB0aGUgbXVyZGVyIG9mIHRoZWlyIGNvYWwgbWluZXIgZmF0aGVyLCB3aXRoIG9uZSBqb2luaW5nIHRoZSBtb2IgYW5kIHRoZSBvdGhlciBiZWNvbWluZyBhIHN1Y2Nlc3NmdWwgbGF3eWVyLiIsInBvcHVsYXJpdHkiOjI3LjU1NjYsInBvc3Rlcl9wYXRoIjoiL2FwOXFHMWZKcXZieU1wWm40ZTVSZHNkaHd3ai5qcGciLCJmaXJzdF9haXJfZGF0ZSI6IjIwMDgtMDgtMjYiLCJzb2Z0Y29yZSI6ZmFsc2UsIm5hbWUiOiJFYXN0IG9mIEVkZW4iLCJ2b3RlX2F2ZXJhZ2UiOjYuMzMzLCJ2b3RlX2NvdW50Ijo2fSx7ImFkdWx0IjpmYWxzZSwiYmFja2Ryb3BfcGF0aCI6Ii9pcTdVTnZmN3psR2tnZlB2dkdkZ2FNZk9PV2MuanBnIiwiZ2VucmVfaWRzIjpbMTgsMTA3NjZdLCJpZCI6MjcyOTEsIm9yaWdpbl9jb3VudHJ5IjpbIlVTIl0sIm9yaWdpbmFsX2xhbmd1YWdlIjoiZW4iLCJvcmlnaW5hbF9uYW1lIjoiRWFzdCBvZiBFZGVuIiwib3ZlcnZpZXciOiJBIHBvd2VyZnVsIGVpZ2h0LWhvdXIgYWRhcHRhdGlvbiBvZiBKb2huIFN0ZWluYmVjaydzIDE5NTIgZ2VuZXJhdGlvbmFsIHNhZ2Egc3RhcnMgQnJ1Y2UgQm94bGVpdG5lciBhbmQgVGltb3RoeSBCb3R0b21zIGFzIGJhdHRsaW5nIGJyb3RoZXJzIHJlbWluaXNjZW50IG9mIENhaW4gYW5kIEFiZWwsIGFuZCBKYW5lIFNleW1vdXIgYXMgdGhlIG1hbGV2b2xlbnQgeW91bmcgd29tYW4gd2hvIHRveXMgd2l0aCB0aGVpciBlbW90aW9ucy4iLCJwb3B1bGFyaXR5Ijo1Ljc5MzcsInBvc3Rlcl9wYXRoIjoiL0F1YjIzM3F5ajNIb0FtZFo0aUlPaURkSGVQRy5qcGciLCJmaXJzdF9haXJfZGF0ZSI6IjE5ODEtMDItMDgiLCJzb2Z0Y29yZSI6ZmFsc2UsIm5hbWUiOiJFYXN0IG9mIEVkZW4iLCJ2b3RlX2F2ZXJhZ2UiOjcuNCwidm90ZV9jb3VudCI6OH1dLCJ0b3RhbF9wYWdlcyI6MSwidG90YWxfcmVzdWx0cyI6NH0=
+  recorded_at: Fri, 01 Jan 2027 01:04:20 GMT
+- request:
+    method: get
+    uri: https://api.tvmaze.com/search/shows?q=East%20of%20Eden
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      User-Agent:
+      - Faraday v2.7.12
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Server:
+      - nginx/1.24.0 (Ubuntu)
+      Date:
+      - Fri, 01 Jan 2027 01:04:21 GMT
+      Content-Type:
+      - application/json; charset=UTF-8
+      Transfer-Encoding:
+      - chunked
+      Connection:
+      - keep-alive
+      Vary:
+      - Accept-Encoding
+      Access-Control-Allow-Origin:
+      - "*"
+      Cache-Control:
+      - public, max-age=3600
+    body:
+      encoding: ASCII-8BIT
+      string: '[{"score":1.4175802,"show":{"id":79399,"url":"https://www.tvmaze.com/shows/79399/east-of-eden","name":"East
+        of Eden","type":"Scripted","language":"English","genres":["Drama","Romance"],"status":"Ended","runtime":null,"averageRuntime":59,"premiered":"2026-10-01","ended":"2026-10-01","officialSite":"https://www.netflix.com/title/81611854","schedule":{"time":"","days":[]},"rating":{"average":6.9},"weight":99,"network":null,"webChannel":{"id":1,"name":"Netflix","country":null,"officialSite":"https://www.netflix.com/"},"dvdCountry":null,"externals":{"tvrage":null,"thetvdb":430034,"imdb":"tt21097264"},"image":{"medium":"https://static.tvmaze.com/uploads/images/medium_portrait/643/1609556.jpg","original":"https://static.tvmaze.com/uploads/images/original_untouched/643/1609556.jpg"},"summary":"<p><b>East
+        of Eden </b>will explore the novel''s themes of trauma and repair; love and
+        betrayal; duty and free will. The series will sketch an intimate portrait
+        of the Trask family against the backdrop of huge historical forces.</p>","updated":1793790257,"_links":{"self":{"href":"https://api.tvmaze.com/shows/79399"},"previousepisode":{"href":"https://api.tvmaze.com/episodes/3777497","name":"Timshel"}}}},{"score":1.3997449,"show":{"id":15870,"url":"https://www.tvmaze.com/shows/15870/east-of-eden","name":"East
+        of Eden","type":"Scripted","language":"Korean","genres":["Drama","Action","Romance"],"status":"Ended","runtime":70,"averageRuntime":70,"premiered":"2008-08-26","ended":"2009-03-10","officialSite":"http://www.imbc.com/broad/tv/drama/eastofeden/","schedule":{"time":"21:55","days":["Monday","Tuesday"]},"rating":{"average":null},"weight":68,"network":{"id":166,"name":"MBC","country":{"name":"Korea,
+        Republic of","code":"KR","timezone":"Asia/Seoul"},"officialSite":null},"webChannel":null,"dvdCountry":null,"externals":{"tvrage":null,"thetvdb":83014,"imdb":"tt1361356"},"image":{"medium":"https://static.tvmaze.com/uploads/images/medium_portrait/526/1315166.jpg","original":"https://static.tvmaze.com/uploads/images/original_untouched/526/1315166.jpg"},"summary":"<p>The
+        drama is about two men whose fates are crossed from the very first day that
+        they were born. Both men were born in the same hospital. When he was a teenager,
+        Lee Dong Chul witnessed the death of his father. From then on he promised
+        to seek revenge on the man who caused his father''s death, Shin Tae Hwan.
+        But unbeknownst to everybody is the fact that Dong Chul''s younger brother,
+        Dong Wook, was switched at birth with Tae Hwan''s son, Myung Hun. Dong Wook
+        grows up to become a prosecutor and vows to help his brother seek revenge.
+        But what happens when they find out that they''re not brothers? What will
+        Dong Chul do when he finds out that his real brother was raised by Shin Tae
+        Hwan and that the brother that was beside him all these years is the son of
+        his enemy?</p>","updated":1719968995,"_links":{"self":{"href":"https://api.tvmaze.com/shows/15870"},"previousepisode":{"href":"https://api.tvmaze.com/episodes/721331","name":"Episode
+        56"}}}},{"score":1.3972656,"show":{"id":18548,"url":"https://www.tvmaze.com/shows/18548/east-of-eden","name":"East
+        of Eden","type":"Scripted","language":"English","genres":[],"status":"Ended","runtime":150,"averageRuntime":150,"premiered":"1981-02-08","ended":"1981-02-11","officialSite":null,"schedule":{"time":"20:00","days":["Sunday"]},"rating":{"average":null},"weight":65,"network":{"id":3,"name":"ABC","country":{"name":"United
+        States","code":"US","timezone":"America/New_York"},"officialSite":"https://abc.com/"},"webChannel":null,"dvdCountry":null,"externals":{"tvrage":null,"thetvdb":180961,"imdb":"tt0083409"},"image":{"medium":"https://static.tvmaze.com/uploads/images/medium_portrait/63/158019.jpg","original":"https://static.tvmaze.com/uploads/images/original_untouched/63/158019.jpg"},"summary":"<p>A
+        powerful eight-hour adaptation of John Steinbeck''s 1952 generational saga
+        stars Bruce Boxleitner and Timothy Bottoms as battling brothers reminiscent
+        of Cain and Abel, and Jane Seymour as the malevolent young woman who toys
+        with their emotions.</p>","updated":1631180569,"_links":{"self":{"href":"https://api.tvmaze.com/shows/18548"},"previousepisode":{"href":"https://api.tvmaze.com/episodes/842337","name":"Part
+        3"}}}},{"score":1.2678484,"show":{"id":87589,"url":"https://www.tvmaze.com/shows/87589/east-of-eden","name":"East
+        of Eden","type":"Scripted","language":"Chinese","genres":[],"status":"Ended","runtime":null,"averageRuntime":2,"premiered":"2025-03-07","ended":"2025-03-07","officialSite":"https://mydramalist.com/788790-east-of-eden","schedule":{"time":"","days":[]},"rating":{"average":null},"weight":6,"network":null,"webChannel":{"id":51,"name":"Bilibili","country":{"name":"China","code":"CN","timezone":"Asia/Shanghai"},"officialSite":null},"dvdCountry":null,"externals":{"tvrage":null,"thetvdb":null,"imdb":null},"image":{"medium":"https://static.tvmaze.com/uploads/images/medium_portrait/594/1485152.jpg","original":"https://static.tvmaze.com/uploads/images/original_untouched/594/1485152.jpg"},"summary":"<p>Qiao
+        Xin Ran lives a very difficult life, even working as a food delivery person,
+        to pay for her mother-in-law''s medical treatment. One day, while on a delivery,
+        she makes a shocking discovery: her husband, Liang Yu Xuan, is actually the
+        wealthy heir to the Liang family. At the same time, she sees him proposing
+        to his first love. Devastated, she decides to get a divorce. The president
+        of the Chu Corporation, Chu Ming Yi, offers help and invites her to join his
+        company. Meanwhile, Liang Yu Xuan continues to harass and bother her. During
+        a company celebration, Qiao Xinran tries to prove her worth and establish
+        herself, but she is obstructed and sabotaged by Liang Yu Xuan and his new
+        partner, Anna.</p>","updated":1761139093,"_links":{"self":{"href":"https://api.tvmaze.com/shows/87589"},"previousepisode":{"href":"https://api.tvmaze.com/episodes/3405176","name":"Episode
+        80"}}}}]'
+  recorded_at: Fri, 01 Jan 2027 01:04:21 GMT
+recorded_with: VCR 6.2.0

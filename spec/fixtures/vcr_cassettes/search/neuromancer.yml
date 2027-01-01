@@ -1,0 +1,95 @@
+---
+http_interactions:
+- request:
+    method: get
+    uri: https://api.themoviedb.org/3/search/tv?api_key=<TMDB_API_KEY>&query=Neuromancer
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      User-Agent:
+      - Faraday v2.7.12
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Content-Type:
+      - application/json;charset=utf-8
+      Transfer-Encoding:
+      - chunked
+      Connection:
+      - keep-alive
+      Date:
+      - Fri, 01 Jan 2027 00:57:14 GMT
+      Cache-Control:
+      - public, max-age=13855
+      Etag:
+      - W/"a5160fbf89bcb7f7db7497a2af80f6362827b0857282e06cb4b81a96db4d7df5"
+      Server:
+      - openresty
+      X-Gateway-Cache-Status:
+      - HIT
+      X-Cache:
+      - Miss from cloudfront
+      Via:
+      - 1.1 5d17d63ab6a3c1bd41982f69ab92d17a.cloudfront.net (CloudFront)
+      X-Amz-Cf-Pop:
+      - SEA900-P5
+      Alt-Svc:
+      - h3=":443"; ma=86400
+      X-Amz-Cf-Id:
+      - RDHU9lhar4rfAaEJJNoj6ec-Ly4BYF5yIiRlZfqoib_g4Dkdzvwmgg==
+      Vary:
+      - Origin
+    body:
+      encoding: ASCII-8BIT
+      string: '{"page":1,"results":[{"adult":false,"backdrop_path":"/spJlfBUUFHaaJCpTSYEpf8wx79p.jpg","genre_ids":[10765,9648],"id":215528,"origin_country":["US"],"original_language":"en","original_name":"Neuromancer","overview":"A
+        disgraced superhacker and a razorgirl assassin are recruited for a high-stakes
+        heist targeting a powerful corporate dynasty with untold wealth...and secrets
+        they''d kill to protect.","popularity":11.833,"poster_path":"/oibzXtJj1JDfLOdw5ib6QXsceuZ.jpg","first_air_date":"2027-01-21","softcore":false,"name":"Neuromancer","vote_average":0.0,"vote_count":0}],"total_pages":1,"total_results":1}'
+  recorded_at: Fri, 01 Jan 2027 00:57:14 GMT
+- request:
+    method: get
+    uri: https://api.tvmaze.com/search/shows?q=Neuromancer
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      User-Agent:
+      - Faraday v2.7.12
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Server:
+      - nginx/1.24.0 (Ubuntu)
+      Date:
+      - Fri, 01 Jan 2027 00:57:16 GMT
+      Content-Type:
+      - application/json; charset=UTF-8
+      Transfer-Encoding:
+      - chunked
+      Connection:
+      - keep-alive
+      Vary:
+      - Accept-Encoding
+      Access-Control-Allow-Origin:
+      - "*"
+      Cache-Control:
+      - public, max-age=3600
+    body:
+      encoding: ASCII-8BIT
+      string: !binary |-
+        W3sic2NvcmUiOjAuOTAwMjAyNCwic2hvdyI6eyJpZCI6NzUwMjksInVybCI6Imh0dHBzOi8vd3d3LnR2bWF6ZS5jb20vc2hvd3MvNzUwMjkvbmV1cm9tYW5jZXIiLCJuYW1lIjoiTmV1cm9tYW5jZXIiLCJ0eXBlIjoiU2NyaXB0ZWQiLCJsYW5ndWFnZSI6IkVuZ2xpc2giLCJnZW5yZXMiOlsiRHJhbWEiLCJTY2llbmNlLUZpY3Rpb24iXSwic3RhdHVzIjoiSW4gRGV2ZWxvcG1lbnQiLCJydW50aW1lIjpudWxsLCJhdmVyYWdlUnVudGltZSI6bnVsbCwicHJlbWllcmVkIjoiMjAyNy0wMS0yMiIsImVuZGVkIjpudWxsLCJvZmZpY2lhbFNpdGUiOiJodHRwczovL3R2LmFwcGxlLmNvbS9zaG93L25ldXJvbWFuY2VyL3VtYy5jbWMueW0yejR3MDdrd3NpMXd5d3d4dHlja3IiLCJzY2hlZHVsZSI6eyJ0aW1lIjoiIiwiZGF5cyI6W119LCJyYXRpbmciOnsiYXZlcmFnZSI6bnVsbH0sIndlaWdodCI6MTAwLCJuZXR3b3JrIjpudWxsLCJ3ZWJDaGFubmVsIjp7ImlkIjozMTAsIm5hbWUiOiJBcHBsZSBUViIsImNvdW50cnkiOm51bGwsIm9mZmljaWFsU2l0ZSI6Imh0dHBzOi8vdHYuYXBwbGUuY29tLyJ9LCJkdmRDb3VudHJ5IjpudWxsLCJleHRlcm5hbHMiOnsidHZyYWdlIjpudWxsLCJ0aGV0dmRiIjo0MzUwNDcsImltZGIiOiJ0dDMxNTEyMTc0In0sImltYWdlIjp7Im1lZGl1bSI6Imh0dHBzOi8vc3RhdGljLnR2bWF6ZS5jb20vdXBsb2Fkcy9pbWFnZXMvbWVkaXVtX3BvcnRyYWl0LzYzMy8xNTg0NzM2LmpwZyIsIm9yaWdpbmFsIjoiaHR0cHM6Ly9zdGF0aWMudHZtYXplLmNvbS91cGxvYWRzL2ltYWdlcy9vcmlnaW5hbF91bnRvdWNoZWQvNjMzLzE1ODQ3MzYuanBnIn0sInN1bW1hcnkiOiI8cD48Yj5OZXVyb21hbmNlciA8L2I+Zm9sbG93cyBhIGRhbWFnZWQsIHRvcC1ydW5nIHN1cGVyLWhhY2tlciBuYW1lZCBDYXNlIHdobyBpcyB0aHJ1c3QgaW50byBhIHdlYiBvZiBkaWdpdGFsIGVzcGlvbmFnZSBhbmQgaGlnaCBzdGFrZXMgY3JpbWUgd2l0aCBoaXMgcGFydG5lciBNb2xseSwgYSByYXpvci1naXJsIGFzc2Fzc2luIHdpdGggbWlycm9yZWQgZXllcywgYWltaW5nIHRvIHB1bGwgYSBoZWlzdCBvbiBhIGNvcnBvcmF0ZSBkeW5hc3R5IHdpdGggdW50b2xkIHNlY3JldHMuPC9wPiIsInVwZGF0ZWQiOjE3OTg1ODA3MjEsIl9saW5rcyI6eyJzZWxmIjp7ImhyZWYiOiJodHRwczovL2FwaS50dm1hemUuY29tL3Nob3dzLzc1MDI5In0sIm5leHRlcGlzb2RlIjp7ImhyZWYiOiJodHRwczovL2FwaS50dm1hemUuY29tL2VwaXNvZGVzLzM2ODQwNDciLCJuYW1lIjoiQ2hpYmEgQ2l0eSBCbHVlcyJ9fX19LHsic2NvcmUiOjAuNDM2Mzc1MDIsInNob3ciOnsiaWQiOjkwMjQ3LCJ1cmwiOiJodHRwczovL3d3dy50dm1hemUuY29tL3Nob3dzLzkwMjQ3L25lY3JvbWFuY2VyIiwibmFtZSI6Ik5lY3JvbWFuY2VyIiwidHlwZSI6IlNjcmlwdGVkIiwibGFuZ3VhZ2UiOiJUaGFpIiwiZ2VucmVzIjpbIkFjdGlvbiIsIlRocmlsbGVyIiwiU3VwZXJuYXR1cmFsIl0sInN0YXR1cyI6IkVuZGVkIiwicnVudGltZSI6bnVsbCwiYXZlcmFnZVJ1bnRpbWUiOjUxLCJwcmVtaWVyZWQiOiIyMDI2LTAxLTE2IiwiZW5kZWQiOiIyMDI2LTAyLTA2Iiwib2ZmaWNpYWxTaXRlIjoiaHR0cHM6Ly93d3cubW9ub21heC5tZS90aXRsZS8xMDU0NjktbmVjcm9tYW5jZXIuaHRtbCIsInNjaGVkdWxlIjp7InRpbWUiOiIyMTowMCIsImRheXMiOlsiRnJpZGF5Il19LCJyYXRpbmciOnsiYXZlcmFnZSI6bnVsbH0sIndlaWdodCI6NzQsIm5ldHdvcmsiOm51bGwsIndlYkNoYW5uZWwiOnsiaWQiOjU5OCwibmFtZSI6Ik1vbm9tYXgiLCJjb3VudHJ5Ijp7Im5hbWUiOiJUaGFpbGFuZCIsImNvZGUiOiJUSCIsInRpbWV6b25lIjoiQXNpYS9CYW5na29rIn0sIm9mZmljaWFsU2l0ZSI6bnVsbH0sImR2ZENvdW50cnkiOm51bGwsImV4dGVybmFscyI6eyJ0dnJhZ2UiOm51bGwsInRoZXR2ZGIiOm51bGwsImltZGIiOiJ0dDM1MDE5MjUzIn0sImltYWdlIjp7Im1lZGl1bSI6Imh0dHBzOi8vc3RhdGljLnR2bWF6ZS5jb20vdXBsb2Fkcy9pbWFnZXMvbWVkaXVtX3BvcnRyYWl0LzYxMi8xNTMxNzUzLmpwZyIsIm9yaWdpbmFsIjoiaHR0cHM6Ly9zdGF0aWMudHZtYXplLmNvbS91cGxvYWRzL2ltYWdlcy9vcmlnaW5hbF91bnRvdWNoZWQvNjEyLzE1MzE3NTMuanBnIn0sInN1bW1hcnkiOiI8cD5TaW5nIGhhcyBhbHdheXMgbGl2ZWQgaW4gdGhlIHNoYWRvdyBvZiBoaXMgZmF0aGVyJ3MgbXlzdGVyaW91cyBkaXNhcHBlYXJhbmNlLiBOb3cgYSBnYW5nc3RlciBwcm90ZWN0aW5nIGhpcyBmYW1pbHksIGhlIGRpc2NvdmVycyB0aGF0IGhpcyBmYXRoZXIgbGVmdCBoaW0gbW9yZSB0aGFuIGp1c3QgbWVtb3JpZXMuIEFmdGVyIGEgZmF0YWwgaW5jaWRlbnQsIG1hZ2ljYWwgdGF0dG9vcyBlbWVyZ2Ugb24gaGlzIHNraW4gYW5kIGdyYW50IGhpbSBpbW1lbnNlIHBvd2VyLiBXaXRoIHRoZSBoZWxwIG9mIGEgbWFzdGVyIG9mIHRoZSBvY2N1bHQsIFNpbmcgbXVzdCBoYXJuZXNzIHRoaXMgZ2lmdCB0byBzdG9wIGEgY29ycnVwdCBwb2xpdGljaWFuIHdobyBpcyB1c2luZyBkYXJrIG1hZ2ljIHRvIGVuc2xhdmUgdGhlIGNpdHkuIEl0IGlzIHRpbWUgZm9yIGhpbSB0byBjaG9vc2UgaGlzIHBhdGggYW5kIGZpZ2h0IGZvciB3aGF0IGlzIHJpZ2h0LsKgPC9wPiIsInVwZGF0ZWQiOjE3OTYxMjM4MzgsIl9saW5rcyI6eyJzZWxmIjp7ImhyZWYiOiJodHRwczovL2FwaS50dm1hemUuY29tL3Nob3dzLzkwMjQ3In0sInByZXZpb3VzZXBpc29kZSI6eyJocmVmIjoiaHR0cHM6Ly9hcGkudHZtYXplLmNvbS9lcGlzb2Rlcy8zNTQzNTY1IiwibmFtZSI6IkVwaXNvZGUgMTAifX19fSx7InNjb3JlIjowLjI2NTQ3Mzk2LCJzaG93Ijp7ImlkIjo5Mzc1NiwidXJsIjoiaHR0cHM6Ly93d3cudHZtYXplLmNvbS9zaG93cy85Mzc1Ni90aGUtbmVjcm9tYW5jZXItaS1hbS1hLWRpc2FzdGVyIiwibmFtZSI6IlRoZSBOZWNyb21hbmNlciEgSSBBbSBBIERpc2FzdGVyIiwidHlwZSI6IkFuaW1hdGlvbiIsImxhbmd1YWdlIjoiQ2hpbmVzZSIsImdlbnJlcyI6WyJBY3Rpb24iLCJBZHZlbnR1cmUiLCJGYW50YXN5Il0sInN0YXR1cyI6IlJ1bm5pbmciLCJydW50aW1lIjpudWxsLCJhdmVyYWdlUnVudGltZSI6bnVsbCwicHJlbWllcmVkIjoiMjAyNi0wNy0yNCIsImVuZGVkIjpudWxsLCJvZmZpY2lhbFNpdGUiOiJodHRwczovL3dldHYudmlwL2VuL3BsYXkvcGZmaHUzcXN3ZTQ2MzFxL3E0MTAyYjNweHhpLUVQMDElM0FfTmVjcm9tYW5jZXIlM0FfSV9BbV90aGVfU2NvdXJnZSIsInNjaGVkdWxlIjp7InRpbWUiOiIiLCJkYXlzIjpbIkZyaWRheSJdfSwicmF0aW5nIjp7ImF2ZXJhZ2UiOm51bGx9LCJ3ZWlnaHQiOjUzLCJuZXR3b3JrIjpudWxsLCJ3ZWJDaGFubmVsIjp7ImlkIjozNjcsIm5hbWUiOiJXZVRWIiwiY291bnRyeSI6bnVsbCwib2ZmaWNpYWxTaXRlIjoiaHR0cHM6Ly93ZXR2LnZpcC8ifSwiZHZkQ291bnRyeSI6bnVsbCwiZXh0ZXJuYWxzIjp7InR2cmFnZSI6bnVsbCwidGhldHZkYiI6NDgxMDAwLCJpbWRiIjpudWxsfSwiaW1hZ2UiOnsibWVkaXVtIjoiaHR0cHM6Ly9zdGF0aWMudHZtYXplLmNvbS91cGxvYWRzL2ltYWdlcy9tZWRpdW1fcG9ydHJhaXQvNjM4LzE1OTU3NzcuanBnIiwib3JpZ2luYWwiOiJodHRwczovL3N0YXRpYy50dm1hemUuY29tL3VwbG9hZHMvaW1hZ2VzL29yaWdpbmFsX3VudG91Y2hlZC82MzgvMTU5NTc3Ny5qcGcifSwic3VtbWFyeSI6IjxwPlRoZSBnYW1lIGhhcyBjcm9zc2VkIGludG8gcmVhbGl0eSwgYW5kIHRoZSBvbGQgcnVsZXMgbm8gbG9uZ2VyIGFwcGx5LiBIdW1hbml0eSBlbnRlcnMgYW4gYWdlIHdoZXJlIGFueW9uZSBjYW4gYXdha2VuIGEgY2xhc3MsIGJ1dCB0aGUgb3Bwb3J0dW5pdHkgZHJhd3MgdW53YW50ZWQgYXR0ZW50aW9uOiBkZW1vbnMgZnJvbSB0aGUgYWJ5c3MgYW5kIHRoZSBkcmFnb25raW4gYm90aCB3YW50IHRoaXMgbmV3IHdvcmxkLCBhbmQgbmVpdGhlciBpcyB3aWxsaW5nIHRvIHNoYXJlIGl0LiBMaW4gTW95dSB3YWtlcyB1cCBpbiB0aGlzIHdvcmxkIHdpdGggdGhlIG9uZSBjbGFzcyBubyBvbmUgZWxzZSBoYXM6IE5lY3JvbWFuY2VyLiBIaXMgdGFsZW50IGlzIHVubWF0Y2hlZCwgaGlzIGFiaWxpdHkgc3lzdGVtIHVubGlrZSBhbnl0aGluZyBlbHNlIGluIHBsYXksIGFuZCBoZSBncm93cyBzdHJvbmdlciB3aXRoIGV2ZXJ5IGZpZ2h0LCBidWlsZGluZyBhbiBhcm15IG91dCBvZiB0aGUgZGVhZCB1bnRpbCBoZSBubyBsb25nZXIgbmVlZHMgYW55b25lIGVsc2UgYXQgaGlzIHNpZGUuIEFzIHRoZSBTaGVueGlhIEVtcGlyZSdzIGxhc3QgbGluZSBvZiBkZWZlbnNlIGFnYWluc3QgdGhlIGFieXNzYWwgaW52YXNpb24sIGhlIGJlY29tZXMgdGhlIG9uZSBtYW4gY2FwYWJsZSBvZiBicmVha2luZyB0aGUgZGVhZGxvY2sgYmV0d2VlbiBodW1hbnMsIGRlbW9ucywgYW5kIGRyYWdvbnMsIGFuZCB0aGUgb25lIHdobyBlbmRzIHVwIHN0YW5kaW5nIGFib3ZlIGFsbCB0aHJlZS48L3A+IiwidXBkYXRlZCI6MTc5Mzc3ODExMCwiX2xpbmtzIjp7InNlbGYiOnsiaHJlZiI6Imh0dHBzOi8vYXBpLnR2bWF6ZS5jb20vc2hvd3MvOTM3NTYifSwicHJldmlvdXNlcGlzb2RlIjp7ImhyZWYiOiJodHRwczovL2FwaS50dm1hemUuY29tL2VwaXNvZGVzLzM4MDQxOTEiLCJuYW1lIjoiRXBpc29kZSA0NyJ9LCJuZXh0ZXBpc29kZSI6eyJocmVmIjoiaHR0cHM6Ly9hcGkudHZtYXplLmNvbS9lcGlzb2Rlcy8zODA0MTkyIiwibmFtZSI6IkVwaXNvZGUgNDgifX19fV0=
+  recorded_at: Fri, 01 Jan 2027 00:57:16 GMT
+recorded_with: VCR 6.2.0

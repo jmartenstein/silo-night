@@ -392,7 +392,9 @@ function createSearchController(options) {
             activeController = null;
           }
           var results = Array.isArray(data) ? data : [];
-          cache.set(normalizedQuery, results);
+          if (results.length > 0) {
+            cache.set(normalizedQuery, results);
+          }
           updateView(results, { loading: false, empty: results.length === 0 });
         })
         .catch(function(err) {

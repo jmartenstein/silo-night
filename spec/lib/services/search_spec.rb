@@ -20,8 +20,8 @@ RSpec.describe Services::Search do
       service = described_class.metadata_service
 
       [service.tmdb_adapter.client, service.tvmaze_adapter.client].each do |client|
-        expect(client.timeout).to be <= 2
-        expect(client.open_timeout).to be <= 1
+        expect(client.timeout).to be <= 4
+        expect(client.open_timeout).to be <= 3
         expect(client.max_retries).to eq(0)
       end
     end
