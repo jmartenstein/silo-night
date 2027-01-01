@@ -4,9 +4,11 @@ require 'dotenv/load'
 class TmdbAdapter
   BASE_URL = 'https://api.themoviedb.org/3'
 
-  def initialize(api_key = ENV['TMDB_API_KEY'])
+  attr_reader :client
+
+  def initialize(api_key = ENV['TMDB_API_KEY'], client: nil, **client_options)
     @api_key = api_key
-    @client = ApiClient.new(BASE_URL, {}, { 'api_key' => @api_key })
+    @client = client || ApiClient.new(BASE_URL, {}, { 'api_key' => @api_key }, **client_options)
   end
 
   def fetch_show_by_id(tmdb_id)
@@ -20,6 +22,6 @@ class TmdbAdapter
     response = @client.get("search/tv", { query: title })
     return [] unless response&.success?
 
-    JSON.parse(response.body)['results']
+    JSON.parse(response.body)['results'] || []
   end
 end

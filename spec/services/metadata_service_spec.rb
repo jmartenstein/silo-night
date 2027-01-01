@@ -118,6 +118,84 @@ RSpec.describe MetadataService, type: :unit do
       )
     end
 
+    it 'executes TMDB and TVMaze searches concurrently' do
+      mutex = Mutex.new
+      cv = ConditionVariable.new
+      in_flight = 0
+      both_in_flight = false
 
+      sync = lambda do
+        begin
+          mutex.synchronize do
+            in_flight += 1
+            if in_flight == 2
+              both_in_flight = true
+              cv.broadcast
+            else
+              cv.wait(mutex, 0.25)
+            end
+          end
+        ensure
+          mutex.synchronize { in_flight -= 1 }
+        end
+      end
+
+      allow(tmdb_adapter).to receive(:search_shows_by_title).with(title) do
+        sync.call
+        tmdb_results
+      end
+      allow(tvmaze_adapter).to receive(:search_shows_by_title).with(title) do
+        sync.call
+        tvmaze_results
+      end
+
+      results = service.search_shows(title)
+
+      expect(both_in_flight).to be true
+      expect(results.map { |r| r[:name] }).to include('Breaking Bad')
+    end
+
+    it 'returns local and TVMaze results gracefully when TMDB raises an error' do
+      local_show = double('Show', name: 'Better Call Saul', year: 2015, genres: ['Drama'], poster_path: '/bcs.jpg', runtime: '50 minutes')
+      dataset = double('Dataset')
+      allow(dataset).to receive(:limit).and_return([local_show])
+      allow(Show).to receive(:where).and_return(dataset)
+
+      allow(tmdb_adapter).to receive(:search_shows_by_title).with(title).and_raise(Faraday::TimeoutError.new('execution expired'))
+      allow(service).to receive(:warn)
+
+      results = service.search_shows(title)
+
+      expect(results.map { |r| r[:name] }).to contain_exactly('Better Call Saul', 'Breaking Bad')
+    end
+
+    it 'returns local and TMDB results gracefully when TVMaze raises an error' do
+      local_show = double('Show', name: 'Better Call Saul', year: 2015, genres: ['Drama'], poster_path: '/bcs.jpg', runtime: '50 minutes')
+      dataset = double('Dataset')
+      allow(dataset).to receive(:limit).and_return([local_show])
+      allow(Show).to receive(:where).and_return(dataset)
+
+      allow(tvmaze_adapter).to receive(:search_shows_by_title).with(title).and_raise(StandardError.new('connection reset'))
+      allow(service).to receive(:warn)
+
+      results = service.search_shows(title)
+
+      expect(results.map { |r| r[:name] }).to contain_exactly('Better Call Saul', 'Breaking Bad')
+    end
+
+    it 'returns local results gracefully when both providers fail' do
+      local_show = double('Show', name: 'Better Call Saul', year: 2015, genres: ['Drama'], poster_path: '/bcs.jpg', runtime: '50 minutes')
+      dataset = double('Dataset')
+      allow(dataset).to receive(:limit).and_return([local_show])
+      allow(Show).to receive(:where).and_return(dataset)
+
+      allow(tmdb_adapter).to receive(:search_shows_by_title).with(title).and_raise(Faraday::TimeoutError.new('tmdb timeout'))
+      allow(tvmaze_adapter).to receive(:search_shows_by_title).with(title).and_raise(Faraday::TimeoutError.new('tvmaze timeout'))
+      allow(service).to receive(:warn)
+
+      results = service.search_shows(title)
+
+      expect(results.map { |r| r[:name] }).to eq(['Better Call Saul'])
+    end
   end
 end

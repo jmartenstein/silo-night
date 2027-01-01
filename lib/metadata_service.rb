@@ -23,6 +23,8 @@ class MetadataService
 
   TMDB_IMAGE_BASE_URL = 'https://image.tmdb.org/t/p/w500'.freeze
 
+  attr_reader :tmdb_adapter, :tvmaze_adapter
+
   def initialize(tmdb_adapter = TmdbAdapter.new, tvmaze_adapter = TvmazeAdapter.new)
     @tmdb_adapter = tmdb_adapter
     @tvmaze_adapter = tvmaze_adapter
@@ -64,8 +66,22 @@ class MetadataService
       }
     end
 
-    tmdb_results = @tmdb_adapter.search_shows_by_title(title).select { |s| s['popularity'].to_f > 5.0 }
-    tvmaze_results = @tvmaze_adapter.search_shows_by_title(title).select { |s| s['weight'].to_i > 30 }
+    tmdb_thread = Thread.new do
+      (@tmdb_adapter.search_shows_by_title(title) || []).select { |s| s['popularity'].to_f > 5.0 }
+    rescue StandardError => e
+      warn "TMDB search failed for '#{title}': #{e.message}"
+      []
+    end
+
+    tvmaze_thread = Thread.new do
+      (@tvmaze_adapter.search_shows_by_title(title) || []).select { |s| s['weight'].to_i > 30 }
+    rescue StandardError => e
+      warn "TVMaze search failed for '#{title}': #{e.message}"
+      []
+    end
+
+    tmdb_results = tmdb_thread.value
+    tvmaze_results = tvmaze_thread.value
 
     # Map TVMaze results
     tvmaze_results.each do |tvm|
